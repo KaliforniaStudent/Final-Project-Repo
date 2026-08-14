@@ -1,0 +1,43 @@
+[gd_scene load_steps=2 format=3 uid="uid://dvvjnicntlx7a"]
+
+[ext_resource type="PackedScene" uid="uid://bw0ou3y81vwwh" path="res://scenes/ticker.tscn" id="1_vqnap"]
+
+[node name="Other_market" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.1789664, 1.0303452)
+
+[node name="Ticker" parent="." instance=ExtResource("1_vqnap")]
+layout_mode = 0
+
+[node name="Ticker2" parent="." instance=ExtResource("1_vqnap")]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 116.0
+offset_right = 687.0
+offset_bottom = 201.0
+
+[node name="Ticker3" parent="." instance=ExtResource("1_vqnap")]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 58.0
+offset_right = 687.0
+offset_bottom = 143.0
+
+[node name="Ticker4" parent="." instance=ExtResource("1_vqnap")]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 176.0
+offset_right = 687.0
+offset_bottom = 261.0
+
+[node name="Ticker5" parent="." instance=ExtResource("1_vqnap")]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 235.0
+offset_right = 687.0
+offset_bottom = 320.0

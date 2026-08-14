@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://cqbmjq1s1vjfw"]
+
+[ext_resource type="Script" uid="uid://53of7hq4jocl" path="res://scripts/other_news_headline.gd" id="1_2rsb0"]
+[ext_resource type="FontFile" uid="uid://da63pjvqexhwg" path="res://assets/LcdSolid-VPzB.ttf" id="1_hujny"]
+
+[node name="OtherNewsHeadline" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2rsb0")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_right = 676.0
+offset_bottom = 24.5
+theme_override_fonts/font = ExtResource("1_hujny")
+theme_override_font_sizes/font_size = 24
+text = "Dying: The Leading Cause of Deaths in America."

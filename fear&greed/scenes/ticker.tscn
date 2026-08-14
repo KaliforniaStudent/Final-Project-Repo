@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://bw0ou3y81vwwh"]
+
+[ext_resource type="Script" uid="uid://c6xe0ibc4imp2" path="res://scripts/ticker.gd" id="1_6guxb"]
+[ext_resource type="FontFile" uid="uid://da63pjvqexhwg" path="res://assets/LcdSolid-VPzB.ttf" id="2_wq7l1"]
+
+[node name="Ticker" type="PanelContainer"]
+offset_right = 686.0
+offset_bottom = 85.0
+scale = Vector2(0.65, 0.7)
+script = ExtResource("1_6guxb")
+
+[node name="PriceLabel" type="Label" parent="."]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_wq7l1")
+theme_override_font_sizes/font_size = 40
+text = "STOCK_NAME: HEYO"
+horizontal_alignment = 1
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 2
+
+[connection signal="value_crashed" from="." to="." method="_on_value_crashed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer" to="PriceLabel" method="_on_timer_timeout"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

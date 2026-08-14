@@ -1,0 +1,155 @@
+[gd_scene load_steps=9 format=3 uid="uid://blrhkidq5ui2b"]
+
+[ext_resource type="Script" uid="uid://ci5e5nxiwm2gq" path="res://scripts/game_over_screen.gd" id="1_70vka"]
+[ext_resource type="Script" uid="uid://btefax0sh7r3g" path="res://scripts/game_manager.gd" id="1_s3esy"]
+[ext_resource type="PackedScene" uid="uid://dhwdmkbsmyflm" path="res://scenes/market.tscn" id="2_72e8q"]
+[ext_resource type="Script" uid="uid://ukxdigv0xv7y" path="res://scripts/heat.gd" id="2_wi4c7"]
+[ext_resource type="Script" uid="uid://dliixobxf0n4" path="res://scripts/trade_panel.gd" id="3_d2op2"]
+[ext_resource type="PackedScene" uid="uid://4xp1vco1awk8" path="res://scenes/news_headline.tscn" id="4_0rdsr"]
+[ext_resource type="Script" uid="uid://cea8dsnyn60x0" path="res://scripts/stock_counter.gd" id="5_ipu61"]
+[ext_resource type="FontFile" uid="uid://da63pjvqexhwg" path="res://assets/LcdSolid-VPzB.ttf" id="6_ygxny"]
+
+[node name="MainGame" type="Node2D"]
+
+[node name="GameOverScreen" type="Panel" parent="."]
+modulate = Color(0.6406155, 0, 0.11655084, 1)
+offset_left = -36.0
+offset_top = -18.0
+offset_right = 1197.0
+offset_bottom = 667.0
+script = ExtResource("1_70vka")
+
+[node name="Label" type="Label" parent="GameOverScreen"]
+visible = false
+layout_mode = 0
+offset_left = 452.0
+offset_top = 319.0
+offset_right = 820.0
+offset_bottom = 380.25
+theme_override_fonts/font = ExtResource("6_ygxny")
+theme_override_font_sizes/font_size = 60
+text = "DAY FAILED"
+horizontal_alignment = 1
+
+[node name="GlobalTimer" type="Timer" parent="."]
+wait_time = 240.0
+one_shot = true
+
+[node name="GameManager" type="Node" parent="."]
+script = ExtResource("1_s3esy")
+
+[node name="Heat" type="ProgressBar" parent="GameManager"]
+modulate = Color(1, 0.6, 0, 1)
+offset_left = 490.0
+offset_top = 14.0
+offset_right = 1117.0
+offset_bottom = 41.0
+value = 1.0
+script = ExtResource("2_wi4c7")
+
+[node name="HeatTimer" type="Timer" parent="GameManager/Heat"]
+autostart = true
+
+[node name="PanelContainer2" type="PanelContainer" parent="GameManager"]
+offset_left = 28.0
+offset_top = 192.0
+offset_right = 528.0
+offset_bottom = 580.0
+
+[node name="PanelContainer" type="PanelContainer" parent="GameManager"]
+offset_left = 45.0
+offset_top = 205.0
+offset_right = 503.0
+offset_bottom = 565.0
+
+[node name="ContractPlaceholder" type="Label" parent="GameManager/PanelContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_ygxny")
+text = "Lorem Ipsum"
+metadata/_edit_use_anchors_ = true
+
+[node name="GameStateLabel" type="Label" parent="GameManager"]
+offset_left = 629.0
+offset_top = 129.0
+offset_right = 728.0
+offset_bottom = 152.0
+text = "Game State: "
+
+[node name="Market" parent="." instance=ExtResource("2_72e8q")]
+offset_left = 576.0
+offset_top = 217.0
+offset_right = 1060.0
+offset_bottom = 433.0
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(574, 325)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+offset_left = 606.0
+offset_top = 457.0
+offset_right = 683.0
+offset_bottom = 497.0
+script = ExtResource("3_d2op2")
+
+[node name="Buy" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_ygxny")
+text = "Buy"
+
+[node name="Sell" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_ygxny")
+text = "Sell"
+
+[node name="Increase" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8745098, 0.12156863, 0.8745098, 1)
+theme_override_fonts/font = ExtResource("6_ygxny")
+text = "Increase"
+
+[node name="Decrease" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_ygxny")
+text = "Decrease"
+
+[node name="NewsHeadline" parent="." instance=ExtResource("4_0rdsr")]
+offset_left = -2.0
+offset_top = 611.0
+offset_right = 1151.0
+offset_bottom = 651.0
+
+[node name="StockCounter" type="VBoxContainer" parent="."]
+offset_left = 41.0
+offset_top = 14.0
+offset_right = 477.0
+offset_bottom = 191.0
+script = ExtResource("5_ipu61")
+
+[node name="Money" type="Label" parent="StockCounter"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_ygxny")
+theme_override_font_sizes/font_size = 20
+text = "Lorem Ipsum Monney"
+
+[node name="Agriculture Stocks" type="Label" parent="StockCounter"]
+layout_mode = 2
+text = "Agriculture Stocks:"
+
+[node name="Technology Stocks" type="Label" parent="StockCounter"]
+layout_mode = 2
+text = "Technology Stocks:"
+
+[node name="Energy Stocks" type="Label" parent="StockCounter"]
+layout_mode = 2
+text = "Energy Stocks"
+
+[node name="Currency Stocks" type="Label" parent="StockCounter"]
+layout_mode = 2
+text = "Currency Stocks"
+
+[node name="Mining Stocks" type="Label" parent="StockCounter"]
+layout_mode = 2
+text = "Mining Stocks"
+
+[connection signal="timeout" from="GlobalTimer" to="GameManager" method="_on_global_timer_timeout"]
+[connection signal="timeout" from="GameManager/Heat/HeatTimer" to="GameManager/Heat" method="_on_heat_timer_timeout"]
